@@ -1,0 +1,2 @@
+import {reply,body,code,candidates,redis,open} from './_shared.mjs';
+export default async function handler(req){const b=await body(req);if(b.code!==code)return reply(401,{error:'Vuelve a ingresar el código de acceso.'});if(!candidates[b.category]?.includes(b.candidate))return reply(400,{error:'Selección inválida.'});if(!await open())return reply(423,{error:'La votación está cerrada.'});await redis.incr(`votometro:${b.category}:${b.candidate}`);return reply(200,{ok:true})}
